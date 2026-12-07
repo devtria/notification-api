@@ -1,3 +1,13 @@
+# Notification API & Web Admin (Flask + MySQL)
+
+Backend REST API dan dashboard Web Admin berbasis **Python Flask**, **MySQL**, dan **Firebase Cloud Messaging (FCM)** untuk mengelola data pengguna, token perangkat, serta pengiriman dan riwayat *push notification*.
+
+| Nama | NIM | Kelas | Institusi |
+| :--- | :--- | :--- | :--- |
+| Muhammad Satria Nurulloh| 1124160002 | TI24-P SE 2 | Institut Teknologi & Bisnis Bina Sarana Global |
+
+---
+
 # Notification API + Web Admin (Python Flask + MySQL)
 
 Backend untuk **Materi 8 (API Fundamental)** dan **Materi 9 (Flutter + API)**.
