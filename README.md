@@ -105,3 +105,11 @@ Rincian tiap endpoint ada di docstring `routes/admin_api.py` dan `routes/mobile_
 dan contoh request ada di `API_Postman_Collection.json`.
 
 > ⚠️ `.env` dan `service-account.json` berisi rahasia. Keduanya sudah ada di `.gitignore`, jadi jangan dibagikan.
+
+## Bukti Pengujian / Screenshot
+
+### 1. Halaman Web Admin & Device Terdaftar
+![Pesan Telah Dikirim](screenshots/pesan-terkirim.png)
+
+### 2. Notifikasi Masuk di Emulator
+![Pesan Diterima](screenshots/pesan-diterima.png)
