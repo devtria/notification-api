@@ -1,16 +1,6 @@
-# Notification API & Web Admin (Flask + MySQL)
-
-Backend REST API dan dashboard Web Admin berbasis **Python Flask**, **MySQL**, dan **Firebase Cloud Messaging (FCM)** untuk mengelola data pengguna, token perangkat, serta pengiriman dan riwayat *push notification*.
-
-| Nama | NIM | Kelas | Institusi |
-| :--- | :--- | :--- | :--- |
-| Muhammad Satria Nurulloh| 1124160002 | TI24-P SE 2 | Institut Teknologi & Bisnis Bina Sarana Global |
-
----
-
 # Notification API + Web Admin (Python Flask + MySQL)
 
-Backend untuk **Materi 8 (API Fundamental)** dan **Materi 9 (Flutter + API)**.
+Backend untuk **Materi 8 (API Fundamental)**, **Materi 9 (Flutter + API)**, dan **Materi 10 (Chat)**.
 Satu aplikasi Flask yang melayani dua client:
 
 ```
@@ -30,15 +20,18 @@ notification_api/
 ├── db.py               ← koneksi MySQL (PyMySQL) + query_all / query_one / execute
 ├── auth.py             ← @require_api_key (web admin) & @require_firebase_user (Flutter)
 ├── fcm.py              ← kirim ke FCM HTTP v1 (service account)
+├── push.py             ← kirim push ke semua HP beberapa user (dipakai chat)
 ├── responses.py        ← format JSON seragam {success, message, data}
 ├── routes/
 │   ├── admin_api.py    ← /api/users, /api/devices, /api/notifications, /api/stats
 │   ├── mobile_api.py   ← /api/me/...  (profil, device, kotak masuk)
+│   ├── chat_api.py     ← /api/me/contacts, /api/me/chats/...  (chat, Materi 10)
 │   └── web.py          ← halaman HTML web admin
 ├── templates/          ← send, users, devices, history (data diambil via fetch)
 ├── static/api.js       ← fungsi api() untuk memanggil API dari browser
 ├── schema.sql          ← struktur database
 ├── seed.sql            ← data contoh (opsional)
+├── schema_chat.sql     ← tabel chat (Materi 10)
 ├── Dockerfile, docker-compose.yml  ← alternatif menjalankan dengan Docker
 └── API_Postman_Collection.json
 ```
@@ -50,6 +43,7 @@ notification_api/
    ```bash
    mysql -u root < schema.sql
    mysql -u root < seed.sql
+   mysql -u root < schema_chat.sql   # Materi 10 (chat)
    ```
 2. **Konfigurasi**: salin `.env.example` menjadi `.env`, lalu isi `ADMIN_API_KEY`.
 3. **Service account**: memakai `../notification_sender/service-account.json` (materi 7) secara otomatis,
@@ -100,8 +94,15 @@ docker compose up --build       # Ctrl+C untuk berhenti
 | Umum | – | `GET /api/health` |
 | Web admin | `X-API-Key` | `GET /api/stats`, `GET/PUT/DELETE /api/users[/<id>]`, `GET /api/prodi`, `GET/DELETE /api/devices[/<id>]`, `GET/POST /api/notifications`, `GET /api/notifications/<id>` |
 | Aplikasi | `Authorization: Bearer <Firebase ID token>` | `POST /api/me/login`, `GET/PUT /api/me`, `POST/DELETE /api/me/devices`, `GET /api/me/notifications`, `PATCH /api/me/notifications/<id>/read`, `PATCH /api/me/notifications/read-all` |
+| Chat (Materi 10) | `Authorization: Bearer <Firebase ID token>` | `GET /api/me/contacts`, `GET/POST /api/me/chats`, `GET/POST /api/me/chats/<id>/messages`, `PATCH /api/me/chats/<id>/read` |
 
 Rincian tiap endpoint ada di docstring `routes/admin_api.py` dan `routes/mobile_api.py`,
 dan contoh request ada di `API_Postman_Collection.json`.
 
 > ⚠️ `.env` dan `service-account.json` berisi rahasia. Keduanya sudah ada di `.gitignore`, jadi jangan dibagikan.
+
+
+
+flutter build apk --debug --dart-define=API_BASE_URL=https://gusto-nape-equal.ngrok-free.dev/api 2>&1 | tail -1 && adb devices | grep -w device && adb -s YFV70IDAD3005687 install -r build/app/outputs/flutter-apk/app-debug.apk 2>&1 | tail -1 (9s)
+
+
