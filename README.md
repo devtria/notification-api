@@ -101,8 +101,18 @@ dan contoh request ada di `API_Postman_Collection.json`.
 
 > ⚠️ `.env` dan `service-account.json` berisi rahasia. Keduanya sudah ada di `.gitignore`, jadi jangan dibagikan.
 
+<<<<<<< HEAD
 
 
 flutter build apk --debug --dart-define=API_BASE_URL=https://gusto-nape-equal.ngrok-free.dev/api 2>&1 | tail -1 && adb devices | grep -w device && adb -s YFV70IDAD3005687 install -r build/app/outputs/flutter-apk/app-debug.apk 2>&1 | tail -1 (9s)
 
 
+=======
+## Bukti Pengujian / Screenshot
+
+### 1. Halaman Web Admin & Device Terdaftar
+![Pesan Telah Dikirim](screenshots/pesan-terkirim.png)
+
+### 2. Notifikasi Masuk di Emulator
+![Pesan Diterima](screenshots/pesan-diterima.png)
+>>>>>>> 9a55987cdd56fc8d42ddd9d07b029c1252bd7bec
